@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ziyang Zhu's personal portfolio: experiments in networking, distributed processing and machine learning.">
+  <title>Ziyang Zhu — Networks & Data</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="#" aria-label="Ziyang Zhu, home"><span class="monogram">Z.</span> Ziyang Zhu</a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#notes">Notes</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> A personal learning portfolio</p>
+      <h1 id="hero-title">Networks, data,<br>and the systems<br><em>between.</em></h1>
+      <p class="intro">I'm Ziyang Zhu. I explore how computers communicate, process data, and learn from it — through small, reproducible experiments.</p>
+      <a class="button" href="#work">Explore my work <span aria-hidden="true">↗</span></a></div>
+      <div class="network-panel" aria-label="Interactive illustration of TCP and UDP delivery">
+        <div class="panel-top"><span>01 / CONNECTION STUDY</span><span class="tag" id="protocol-label">TCP</span></div>
+        <svg viewBox="0 0 460 300" role="img" aria-labelledby="diagram-title"><title id="diagram-title">Sender communicating with receiver through a network</title>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#355366"/></pattern></defs>
+          <rect width="460" height="300" fill="url(#grid)"/>
+          <path class="route" d="M80 150 L190 85 L285 150 L385 150 M190 85 L190 220 L285 150 M80 150 L190 220"/>
+          <circle class="router" cx="190" cy="85" r="12"/><circle class="router" cx="190" cy="220" r="12"/><circle class="router" cx="285" cy="150" r="12"/>
+          <rect class="endpoint" x="52" y="122" width="56" height="56" rx="16"/><rect class="endpoint" x="357" y="122" width="56" height="56" rx="16"/>
+          <text x="80" y="155" class="node-letter">S</text><text x="385" y="155" class="node-letter">R</text>
+          <circle class="packet" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M80 150 L190 85 L285 150 L385 150"/></circle>
+          <text x="80" y="205" class="node-label">SENDER</text><text x="385" y="205" class="node-label">RECEIVER</text>
+        </svg>
+        <div class="protocol-controls" role="group" aria-label="Choose transport protocol"><button type="button" data-protocol="tcp" aria-pressed="true">TCP</button><button type="button" data-protocol="udp" aria-pressed="false">UDP</button></div>
+        <p id="protocol-description" aria-live="polite">An ordered byte stream. Acknowledgements and retransmission support reliable delivery.</p>
+        <p class="caption">Conceptual illustration; not a live packet capture.</p>
+      </div>
+    </section>
+    <section id="about" class="about wrap" aria-labelledby="about-title"><p class="eyebrow">ABOUT / THE APPROACH</p><div><h2 id="about-title">Make it work.<br>Then understand why.</h2><p>I learn by connecting an implementation to the behaviour I can observe. A packet trace, a correct word count, or a confusion matrix makes an abstract idea easier to question and explain.</p><p>My current focus is networking and distributed computing: Python sockets, Hadoop MapReduce, Apache Spark, and practical model evaluation.</p></div></section>
+    <section id="work" class="work wrap" aria-labelledby="work-title"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">Three ways to follow the data.</h2></div><span class="small-label">COURSE EXPERIMENTS / 2026</span></div>
+      <div class="cards">
+        <article><span class="number">01</span><div class="mini-icon" aria-hidden="true">↔</div><h3>From frame to packet</h3><p>Stream JPEG video frames over TCP and UDP. Examine framing, delivery, reassembly, and packet traces.</p><ul class="tags"><li>Python</li><li>Sockets</li><li>Wireshark</li></ul><a href="#network-note">Read the networking note <span aria-hidden="true">↗</span></a></article>
+        <article><span class="number">02</span><div class="mini-icon" aria-hidden="true">Σ</div><h3>One dataset, two engines</h3><p>Count words with Hadoop Streaming and Spark. Check identical results before interpreting execution times.</p><ul class="tags"><li>MapReduce</li><li>Hadoop</li><li>Spark</li></ul><a href="#processing-note">Read the processing note <span aria-hidden="true">↗</span></a></article>
+        <article><span class="number">03</span><div class="mini-icon" aria-hidden="true">⌘</div><h3>Learning from shape</h3><p>Use Spark MLlib to classify dry beans from measured shape features, with a held-out test set and per-class evaluation.</p><ul class="tags"><li>MLlib</li><li>Random forest</li><li>Evaluation</li></ul><a href="#learning-note">Read the evaluation note <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section id="notes" class="notes wrap" aria-labelledby="notes-title"><p class="eyebrow">FIELD NOTES</p><h2 id="notes-title">What the experiments ask.</h2>
+      <details id="network-note" open><summary><span>01 / Networking</span>Does a received packet mean a playable frame?</summary><p>A video frame may span several packets. The receiver must recover a complete encoded image before decoding it. TCP provides an ordered stream; UDP applications must define their own framing and decide what to do when a fragment is missing.</p></details>
+      <details id="processing-note"><summary><span>02 / Processing</span>What does a runtime measurement include?</summary><p>Starting an engine, reading input, shuffling data, and writing output all take time. A useful comparison specifies its timing boundaries and holds the input, tokenisation rules, and machine resources constant.</p></details>
+      <details id="learning-note"><summary><span>03 / Machine learning</span>Which errors does accuracy hide?</summary><p>When classes differ in size, an overall accuracy can obscure weaker performance on a minority class. A confusion matrix and macro F1 help show which classes are being confused. The test set remains separate from model selection.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><div><strong>Ziyang Zhu</strong><p>Learning through code, measurement, and careful explanation.</p></div><a href="#">Back to top ↑</a><p class="copyright">© 2026 Ziyang Zhu. Original portfolio design and code.</p></footer>
+</body>
+</html>
